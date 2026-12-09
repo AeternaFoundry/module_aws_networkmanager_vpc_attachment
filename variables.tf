@@ -14,6 +14,10 @@ Optional:
         - dns_support (optional)
         - ipv6_support (optional)
         - security_group_referencing_support (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -28,6 +32,11 @@ EOT
       dns_support                        = optional(bool)
       ipv6_support                       = optional(bool)
       security_group_referencing_support = optional(bool)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

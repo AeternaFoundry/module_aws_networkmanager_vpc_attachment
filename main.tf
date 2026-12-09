@@ -17,5 +17,14 @@ resource "aws_networkmanager_vpc_attachment" "networkmanager_vpc_attachments" {
       security_group_referencing_support = options.value.security_group_referencing_support
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
